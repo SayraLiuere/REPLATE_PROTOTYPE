@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RePlate - Fresh Imperfect Produce</title>
+    <style>
+        :root {
+            --color-primary: #FF9500;
+            --color-primary-dark: #E67E00;
+            --color-secondary: #8BC34A;
+            --color-secondary-light: #C5E1A5;
+            --color-accent: #81C784;
+            --color-text: #333333;
+            --color-text-light: #666666;
+            --color-bg: #FFFFFF;
+            --color-bg-light: #F5F5F5;
+            --color-border: #E0E0E0;
+            --color-info: #4CAF50;
+            --shadow-elev-1: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        :root[data-theme="dark"] {
+            --color-text: #ECECEC;
+            --color-text-light: #B7B7B7;
+            --color-bg: #121212;
+            --color-bg-light: #1A1A1A;
+            --color-border: #2A2A2A;
+            --shadow-elev-1: 0 0 24px rgba(0,0,0,0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid rgba(255, 149, 0, 0.55);
+            outline-offset: 2px;
+            border-radius: 10px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--color-bg-light);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* Mobile-first design */
+        .mobile-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: var(--color-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-elev-1);
+        }
+
+        /* Header with curved design */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 30px 30px;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 150px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .logo-text {
+            color: var(--color-primary);
+        }
+
+        .logo-accent {
+            color: var(--color-secondary);
+        }
+
+        .header-tagline {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+
+        /* Main content area */
+        .main-content {
+            flex: 1;
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+            padding-bottom: 100px;
+        }
+
+        /* Search bar */
+        .search-bar {
+            background: var(--color-secondary-light);
+            border-radius: 25px;
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            border: none;
+            width: 100%;
+        }
+
+        .search-bar input {
+            background: none;
+            border: none;
+            outline: none;
+            flex: 1;
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        .search-bar input::placeholder {
+            color: var(--color-text-light);
+            opacity: 0.7;
+        }
+
+        .search-icon {
+            font-size: 1.2rem;
+            color: var(--color-text-light);
+        }
+
+        .menu-icon {
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--color-text-light);
+        }
+
+        /* Welcome section */
+        .welcome-section {
+            margin-bottom: 2rem;
+        }
+
+        .welcome-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+        .welcome-subtitle {
+            font-size: 1.2rem;
+            color: var(--color-text-light);
+            line-height: 1.4;
+        }
+
+        /* Promotional banner */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .promo-text {
+            flex: 1;
+            z-index: 2;
+        }
+
+        .promo-text h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .promo-text p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .promo-image {
+            font-size: 4rem;
+            opacity: 0.8;
+            margin-right: -0.5rem;
+        }
+
+        /* Categories section */
+        .categories-section {
+            margin-bottom: 2rem;
+        }
+
+        .filters-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin: -0.5rem 0 1rem;
+        }
+
+        .filter-status {
+            font-size: 0.8rem;
+            color: var(--color-text-light);
+            line-height: 1.2;
+        }
+
+        .chip-row {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .chip {
+            border: 1px solid var(--color-border);
+            background: var(--color-bg);
+            color: var(--color-text);
+            padding: 0.4rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: transform 0.1s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .chip:active {
+            transform: scale(0.98);
+        }
+
+        .chip.selected {
+            border-color: var(--color-secondary);
+            background: rgba(139, 195, 74, 0.14);
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-card {
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            border: none;
+            background: none;
+            padding: 0;
+            display: block;
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--color-secondary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            font-size: 2.5rem;
+            transition: all 0.3s;
+        }
+
+        .category-card:active .category-icon {
+            transform: scale(0.95);
+            background: var(--color-secondary);
+        }
+
+        .category-name {
+            font-size: 0.95rem;
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        /* Product card */
+        .product-card {
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 15px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .product-image-placeholder {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #FFE0B2, #FFCC80);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .product-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.25rem;
+        }
+
+        .product-description {
+            font-size: 0.8rem;
+            color: var(--color-text-light);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .product-origin {
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .product-quantity {
+            font-size: 0.8rem;
+            color: var(--color-text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        .add-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--color-secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .add-btn:active {
+            background: var(--color-info);
+            transform: scale(0.95);
+        }
+
+        /* Bottom navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-top: 1px solid var(--color-border);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 0.75rem 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            cursor: pointer;
+            padding: 0.75rem 0.5rem;
+            border: none;
+            background: none;
+            color: var(--color-text-light);
+            transition: all 0.3s;
+            font-size: 0.75rem;
+            position: relative;
+            width: 100%;
+            min-height: 60px;
+        }
+
+        .nav-item:hover {
+            background: var(--color-bg-light);
+        }
+
+        .nav-item.active {
+            color: var(--color-primary);
+        }
+
+        .nav-icon {
+            font-size: 1.5rem;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+        }
+
+        .nav-badge {
+            position: absolute;
+            background: var(--color-primary);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+            top: 0;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-content {
+            padding-bottom: 2rem;
+        }
+
+        /* Impact & Profile sections */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .impact-card {
+            background: var(--color-bg-light);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .impact-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .impact-label {
+            font-size: 0.8rem;
+            color: var(--color-text-light);
+        }
+
+        .profile-header {
+            text-align: center;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--color-secondary-light);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .profile-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-subtitle {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+        }
+
+        .menu-item {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border-left: none;
+            border-right: none;
+            border-top: none;
+            font: inherit;
+            color: inherit;
+        }
+
+        .menu-item:active {
+            background: var(--color-bg-light);
+        }
+
+        .menu-icon-text {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .switch {
+            position: relative;
+            width: 44px;
+            height: 26px;
+            flex: 0 0 auto;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--color-border);
+            transition: 0.2s;
+            border-radius: 999px;
+        }
+
+        .slider::before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            transition: 0.2s;
+            border-radius: 50%;
+        }
+
+        .switch input:checked + .slider {
+            background: var(--color-secondary);
+        }
+
+        .switch input:checked + .slider::before {
+            transform: translateX(18px);
+        }
+        .notification {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            background: var(--color-info);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            animation: slideIn 0.3s ease-out;
+            z-index: 1000;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .mobile-container {
+                box-shadow: none;
+                min-height: 100vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-text">Re</span><span class="logo-accent">Platé</span>
+                </div>
+                <div class="header-tagline">FARM TO TABLE • ZERO WASTE</div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="section-content">
+                    <!-- Search Bar -->
+                    <div class="search-bar">
+                        <span class="search-icon">🔍</span>
+                        <label class="sr-only" for="searchInput">Search products</label>
+                        <input id="searchInput" type="text" placeholder="Search keywords..." inputmode="search" aria-label="Search products" />
+                        <span class="menu-icon">☰</span>
+                    </div>
+
+                    <!-- Welcome Section -->
+                    <div class="welcome-section">
+                        <div class="welcome-title">Welcome Mary!</div>
+                        <div class="welcome-subtitle">Everything in your door step at 30% off</div>
+                    </div>
+
+                    <!-- Promo Banner -->
+                    <div class="promo-banner">
+                        <div class="promo-text">
+                            <h3>Stay Home</h3>
+                            <p>We Deliver</p>
+                        </div>
+                        <div class="promo-image">🥕</div>
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="categories-section">
+                        <div class="section-title">Categories</div>
+                        <div class="filters-row">
+                            <div class="filter-status" id="filterStatus">Showing: All</div>
+                        </div>
+                        <div class="chip-row" role="tablist" aria-label="Category filters">
+                            <button class="chip selected" type="button" data-category="" onclick="showAllProducts()">All</button>
+                            <button class="chip" type="button" data-category="Vegetables" onclick="filterProducts('Vegetables')">Vegetables</button>
+                            <button class="chip" type="button" data-category="Fruits" onclick="filterProducts('Fruits')">Fruits</button>
+                        </div>
+                        <div class="categories-grid">
+                            <button class="category-card" type="button" onclick="filterProducts('Vegetables')" aria-label="Filter Vegetables">
+                                <div class="category-icon">🥬</div>
+                                <div class="category-name">Vegetables</div>
+                            </button>
+                            <button class="category-card" type="button" onclick="filterProducts('Fruits')" aria-label="Filter Fruits">
+                                <div class="category-icon">🍎</div>
+                                <div class="category-name">Fruits</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Products -->
+                    <div id="productsContainer">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Impact Section -->
+            <section id="impact" class="section">
+                <div class="section-content">
+                    <h2 style="font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--color-secondary);">Your Environmental Impact</h2>
+                    <div class="impact-grid">
+                        <div class="impact-card">
+                            <div class="impact-value" id="co2">0</div>
+                            <div class="impact-label">kg CO₂ Saved</div>
+                        </div>
+                        <div class="impact-card">
+                            <div class="impact-value" id="water">0</div>
+                            <div class="impact-label">Liters Water</div>
+                        </div>
+                        <div class="impact-card">
+                            <div class="impact-value" id="waste">0</div>
+                            <div class="impact-label">kg Waste Diverted</div>
+                        </div>
+                        <div class="impact-card">
+                            <div class="impact-value" id="items">0</div>
+                            <div class="impact-label">Items Purchased</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cart Section -->
+            <section id="cart" class="section">
+                <div class="section-content">
+                    <h2 style="font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--color-primary);">Shopping Cart</h2>
+                    <div id="cartItems">
+                        <div style="text-align: center; padding: 2rem; color: var(--color-text-light);">
+                            <div style="font-size: 2rem; margin-bottom: 1rem;">🛒</div>
+                            <p>Your cart is empty</p>
+                        </div>
+                    </div>
+                    <div id="cartSummary"></div>
+                </div>
+            </section>
+
+            <!-- Checkout Section (Two Column Layout) -->
+            <section id="checkout" class="section">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding-bottom: 2rem;">
+                    
+                    <!-- LEFT: Checkout Details -->
+                    <div style="grid-column: 1;">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--color-primary); border-bottom: 3px solid var(--color-primary); padding-bottom: 0.75rem;">Checkout</h2>
+                        
+                        <!-- Order Items with Quantity Controls -->
+                        <div id="checkoutItems" style="margin-bottom: 2rem;">
+                            <!-- Items will be populated here -->
+                        </div>
+
+                        <!-- Subtotal -->
+                        <div style="border-top: 2px solid var(--color-border); padding-top: 1rem; margin-bottom: 2rem;">
+                            <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 1rem;">
+                                <span>Subtotal</span>
+                                <span id="checkoutSubtotal">RM 0.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Delivery Address -->
+                        <div style="margin-bottom: 2rem; background: var(--color-bg-light); padding: 1rem; border-radius: 12px; border-left: 4px solid var(--color-secondary);">
+                            <h3 style="font-weight: 700; margin-bottom: 0.75rem; color: var(--color-text);">Delivery Address</h3>
+                            <p style="color: var(--color-text-light); font-size: 0.9rem; margin: 0; line-height: 1.5;">123 Main Street, Apartment 4B<br>Puchong, Selangor 58200</p>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div style="margin-bottom: 2rem;">
+                            <h3 style="font-weight: 700; margin-bottom: 1rem; color: var(--color-text);">Payment Method</h3>
+                            <div style="border: 2px solid var(--color-border); border-radius: 12px; padding: 1rem; display: flex; justify-content: space-between; align-items: center; background: var(--color-bg-light);">
+                                <div>
+                                    <div style="color: var(--color-text); font-weight: 600;">Visa</div>
+                                    <div style="color: var(--color-text-light); font-size: 0.85rem; margin-top: 0.25rem;">****4242</div>
+                                </div>
+                                <span style="font-size: 1.5rem;">💳</span>
+                            </div>
+                        </div>
+
+                        <!-- Pay Now Button -->
+                        <button onclick="completeCheckout()" style="width: 100%; background: var(--color-secondary); color: white; border: none; padding: 1.25rem; border-radius: 15px; font-weight: 700; font-size: 1.1rem; cursor: pointer; transition: all 0.3s;">
+                            💚 Pay Now
+                        </button>
+                    </div>
+
+                    <!-- RIGHT: Payment Options -->
+                    <div style="grid-column: 2;">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--color-primary); border-bottom: 3px solid var(--color-primary); padding-bottom: 0.75rem;">Payment Options</h2>
+
+                        <!-- Order Summary Card -->
+                        <div style="border: 3px solid var(--color-primary); border-radius: 15px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                <div>
+                                    <div style="font-size: 1.1rem; font-weight: 700; color: var(--color-text); margin-bottom: 0.25rem;">Order Summary</div>
+                                    <div id="paymentOrderSummary" style="font-size: 0.85rem; color: var(--color-text-light); line-height: 1.6;">
+                                        <!-- Summary will be populated here -->
+                                    </div>
+                                </div>
+                                <span style="font-size: 2rem;">🥗</span>
+                            </div>
+                            <div style="border-top: 1px solid var(--color-border); padding-top: 1rem; margin-top: 1rem; font-size: 0.9rem; color: var(--color-text-light);">📍 Taman Menara Jaya, Puchong, Selangor</div>
+                            <div style="border-top: 1px solid var(--color-border); padding-top: 1rem; margin-top: 1rem;">
+                                <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1rem; color: var(--color-primary);">
+                                    <span>Total Amount</span>
+                                    <span id="paymentTotal">RM 0.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Offers -->
+                        <div style="border: 3px solid var(--color-primary); border-radius: 15px; padding: 1rem; margin-bottom: 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                <span style="font-size: 1.3rem;">🎟️</span>
+                                <span style="font-weight: 600;">Offers</span>
+                            </div>
+                            <span style="font-size: 1.3rem;">›</span>
+                        </div>
+
+                        <!-- Credit Card/Debit Card Section -->
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="font-weight: 700; margin-bottom: 1rem; color: var(--color-text);">Credit Card/Debit Card</div>
+                            <div style="border: 3px solid var(--color-primary); border-radius: 15px; padding: 1rem; margin-bottom: 1rem; cursor: pointer;" onclick="selectPayment('card', '8395')">
+                                <div style="display: flex; align-items: center; justify-content: space-between;">
+                                    <div>
+                                        <div style="color: var(--color-text); font-weight: 600; display: flex; align-items: center; gap: 0.5rem;"><span style="font-size: 1.2rem;">💳</span>Axis Bank</div>
+                                        <div style="color: var(--color-text-light); font-size: 0.85rem; margin-top: 0.25rem;">**** **** **** 8395</div>
+                                    </div>
+                                    <input type="radio" name="payment-method" value="axis" style="cursor: pointer;" />
+                                </div>
+                            </div>
+                            <div style="border: 2px solid var(--color-border); border-radius: 15px; padding: 1rem; margin-bottom: 1rem; cursor: pointer;" onclick="selectPayment('card', '6246')">
+                                <div style="display: flex; align-items: center; justify-content: space-between;">
+                                    <div>
+                                        <div style="color: var(--color-text); font-weight: 600; display: flex; align-items: center; gap: 0.5rem;"><span style="font-size: 1.2rem;">💳</span>HDFC Bank</div>
+                                        <div style="color: var(--color-text-light); font-size: 0.85rem; margin-top: 0.25rem;">**** **** **** 6246</div>
+                                    </div>
+                                    <input type="radio" name="payment-method" value="hdfc" style="cursor: pointer;" />
+                                </div>
+                            </div>
+                            <div style="border: 3px solid var(--color-primary); border-radius: 15px; padding: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; color: var(--color-primary); font-weight: 600;">
+                                <span>+</span>
+                                <span>Add New Card</span>
+                            </div>
+                        </div>
+
+                        <!-- UPI Section -->
+                        <div>
+                            <div style="font-weight: 700; margin-bottom: 1rem; color: var(--color-text);">UPI</div>
+                            <div style="border: 2px solid var(--color-border); border-radius: 15px; padding: 1rem; margin-bottom: 1rem; cursor: pointer;" onclick="selectPayment('upi', 'google')">
+                                <div style="display: flex; align-items: center; justify-content: space-between;">
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                        <span style="font-size: 1.2rem;">🔵</span>
+                                        <span style="color: var(--color-text); font-weight: 600;">Google Pay</span>
+                                    </div>
+                                    <input type="radio" name="payment-method" value="gpay" style="cursor: pointer;" />
+                                </div>
+                            </div>
+                            <div style="border: 2px solid var(--color-border); border-radius: 15px; padding: 1rem; margin-bottom: 1rem; cursor: pointer;" onclick="selectPayment('upi', 'phonepe')">
+                                <div style="display: flex; align-items: center; justify-content: space-between;">
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                        <span style="font-size: 1.2rem;">💜</span>
+                                        <span style="color: var(--color-text); font-weight: 600;">PhonePe</span>
+                                    </div>
+                                    <input type="radio" name="payment-method" value="phonepe" style="cursor: pointer;" />
+                                </div>
+                            </div>
+                            <div style="border: 3px solid var(--color-primary); border-radius: 15px; padding: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; color: var(--color-primary); font-weight: 600;">
+                                <span>+</span>
+                                <span>Add New UPI ID</span>
+                            </div>
+                            <div style="text-align: center; padding: 1.5rem; color: var(--color-text-light); cursor: pointer; font-weight: 600;">
+                                More Payment Options
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="section">
+                <div class="section-content">
+                    <div class="profile-header">
+                        <div class="profile-avatar">👤</div>
+                        <div class="profile-name">Mary Johnson</div>
+                        <div class="profile-subtitle">Member since Jan 2026</div>
+                    </div>
+                    <div class="menu-item" style="cursor: default;">
+                        <div class="menu-icon-text">
+                            <span>🌙</span>
+                            <span>Dark Theme</span>
+                        </div>
+                        <div class="toggle">
+                            <label class="switch" aria-label="Toggle dark theme">
+                                <input id="themeToggle" type="checkbox" />
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <button class="menu-item" type="button" onclick="openMyOrders()" aria-label="Open My Orders">
+                        <div class="menu-icon-text">
+                            <span>📦</span>
+                            <span>My Orders</span>
+                        </div>
+                        <span aria-hidden="true">›</span>
+                    </button>
+                    <button class="menu-item" type="button" onclick="openSavedItems()" aria-label="Open Saved Items">
+                        <div class="menu-icon-text">
+                            <span>❤️</span>
+                            <span>Saved Items</span>
+                        </div>
+                        <span aria-hidden="true">›</span>
+                    </button>
+                    <button class="menu-item" type="button" onclick="openLoyaltyPoints()" aria-label="Open Loyalty Points">
+                        <div class="menu-icon-text">
+                            <span>🎯</span>
+                            <span>Loyalty Points</span>
+                        </div>
+                        <span>2,450 pts</span>
+                    </button>
+                    <button class="menu-item" type="button" onclick="openSettings()" aria-label="Open Settings">
+                        <div class="menu-icon-text">
+                            <span>⚙️</span>
+                            <span>Settings</span>
+                        </div>
+                        <span aria-hidden="true">›</span>
+                    </button>
+                    <button class="menu-item" type="button" onclick="logout()" aria-label="Logout">
+                        <div class="menu-icon-text">
+                            <span>🚪</span>
+                            <span>Logout</span>
+                        </div>
+                        <span aria-hidden="true">›</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-section="home" onclick="showSection('home')">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Home</div>
+            </button>
+            <button class="nav-item" data-section="impact" onclick="showSection('impact')">
+                <div class="nav-icon">📊</div>
+                <div class="nav-label">Impact</div>
+            </button>
+            <button class="nav-item" data-section="cart" onclick="showSection('cart'); updateCartDisplay()">
+                <div class="nav-icon">🛒</div>
+                <div class="nav-label">Cart</div>
+                <div class="nav-badge" id="cartBadge" style="display: none;">0</div>
+            </button>
+            <button class="nav-item" data-section="checkout" onclick="showSection('checkout'); updateCheckoutDisplay()">
+                <div class="nav-icon">💳</div>
+                <div class="nav-label">Pay</div>
+            </button>
+            <button class="nav-item" data-section="profile" onclick="showSection('profile')">
+                <div class="nav-icon">👤</div>
+                <div class="nav-label">Profile</div>
+            </button>
+        </nav>
+    </div>
+
+    <script>
+        // Product data
+        const products = [
+            { id: 1, name: 'Tomato', emoji: '🍅', price: 1.32, description: 'Slightly misshapen, uneven sizes, minor surface marks', origin: 'Kedah', quantity: '3kg', category: 'Vegetables' },
+            { id: 2, name: 'Carrots', emoji: '🥕', price: 2.50, description: 'Bent shapes, cosmetic blemishes', origin: 'Johor', quantity: '2kg', category: 'Vegetables' },
+            { id: 3, name: 'Lettuce', emoji: '🥬', price: 1.80, description: 'Outer leaves damaged, fully edible', origin: 'Cameron', quantity: '1kg', category: 'Vegetables' },
+            { id: 4, name: 'Broccoli', emoji: '🥦', price: 2.20, description: 'Small floret gaps, color variation', origin: 'Pahang', quantity: '0.8kg', category: 'Vegetables' },
+            { id: 5, name: 'Apples', emoji: '🍎', price: 3.50, description: 'Shape irregularity, minor bruising', origin: 'Genting', quantity: '1.5kg', category: 'Fruits' },
+            { id: 6, name: 'Oranges', emoji: '🍊', price: 2.80, description: 'Skin marks, slightly softer', origin: 'Terengganu', quantity: '2kg', category: 'Fruits' },
+            { id: 7, name: 'Bananas', emoji: '🍌', price: 1.50, description: 'Spotty, darker ripeness', origin: 'Perak', quantity: '1kg', category: 'Fruits' },
+            { id: 8, name: 'Strawberries', emoji: '🍓', price: 4.20, description: 'Uneven ripeness, slight damage', origin: 'Cameron', quantity: '0.5kg', category: 'Fruits' },
+        ];
+
+        let cart = [];
+        let currentCategory = null;
+
+        // Initialize
+        function init() {
+            loadTheme();
+            renderProducts(products);
+            updateImpactMetrics();
+
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', applyFilters);
+            }
+
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('change', () => {
+                    setTheme(themeToggle.checked ? 'dark' : 'light');
+                });
+            }
+
+            updateFilterUI();
+        }
+
+        // Render products
+        function renderProducts(productsToShow) {
+            const container = document.getElementById('productsContainer');
+            if (productsToShow.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--color-text-light); padding: 2rem;">No products found</p>';
+                return;
+            }
+
+            container.innerHTML = productsToShow.map(product => `
+                <div class="product-card">
+                    <div class="product-image-placeholder">${product.emoji}</div>
+                    <div class="product-info">
+                        <div>
+                            <div class="product-name">${product.name}</div>
+                            <div class="product-description">${product.description}</div>
+                            <div class="product-origin">From: ${product.origin}</div>
+                            <div class="product-quantity">Quantity Available: ${product.quantity}</div>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-price">RM ${product.price.toFixed(2)}</div>
+                            <button class="add-btn" onclick="addToCart(${product.id})">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter products by category
+        function filterProducts(category) {
+            currentCategory = category;
+            applyFilters();
+        }
+
+        // Show all products
+        function showAllProducts() {
+            currentCategory = null;
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            let filtered = products;
+
+            if (currentCategory) {
+                filtered = filtered.filter(p => p.category === currentCategory);
+            }
+
+            if (query) {
+                filtered = filtered.filter(p => {
+                    const haystack = `${p.name} ${p.description} ${p.origin} ${p.category}`.toLowerCase();
+                    return haystack.includes(query);
+                });
+            }
+
+            renderProducts(filtered);
+            updateFilterUI();
+        }
+
+        function updateFilterUI() {
+            const statusEl = document.getElementById('filterStatus');
+            const query = (document.getElementById('searchInput')?.value || '').trim();
+            const categoryLabel = currentCategory || 'All';
+
+            if (statusEl) {
+                statusEl.textContent = query
+                    ? `Showing: ${categoryLabel} • Search: "${query}"`
+                    : `Showing: ${categoryLabel}`;
+            }
+
+            document.querySelectorAll('.chip').forEach(btn => {
+                const cat = btn.getAttribute('data-category') || '';
+                const isSelected = currentCategory ? cat === currentCategory : cat === '';
+                btn.classList.toggle('selected', isSelected);
+            });
+        }
+
+        function loadTheme() {
+            const saved = localStorage.getItem('replate-theme');
+            const theme = saved === 'dark' ? 'dark' : 'light';
+            setTheme(theme);
+        }
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('replate-theme', theme);
+
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) themeToggle.checked = theme === 'dark';
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            cart.push(product);
+            showNotification(`✅ ${product.name} added to cart!`);
+            updateCartBadge();
+            updateImpactMetrics();
+        }
+
+        // Update cart display
+        function updateCartDisplay() {
+            const container = document.getElementById('cartItems');
+            const summaryContainer = document.getElementById('cartSummary');
+
+            if (cart.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 2rem; color: var(--color-text-light);"><div style="font-size: 2rem; margin-bottom: 1rem;">🛒</div><p>Your cart is empty</p></div>';
+                summaryContainer.innerHTML = '';
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+            container.innerHTML = cart.map((item, index) => `
+                <div class="product-card" style="margin-bottom: 1rem;">
+                    <div class="product-image-placeholder">${item.emoji}</div>
+                    <div class="product-info">
+                        <div>
+                            <div class="product-name">${item.name}</div>
+                            <div class="product-price">RM ${item.price.toFixed(2)}</div>
+                        </div>
+                        <button onclick="removeFromCart(${index})" style="background: none; border: none; color: #FF6B6B; cursor: pointer; font-size: 0.9rem;">Remove</button>
+                    </div>
+                </div>
+            `).join('');
+
+            summaryContainer.innerHTML = `
+                <div style="border-top: 1px solid var(--color-border); padding-top: 1rem; margin-top: 1rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 600;">
+                        <span>Subtotal:</span>
+                        <span>RM ${total.toFixed(2)}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.9rem; color: var(--color-text-light);">
+                        <span>Delivery:</span>
+                        <span>FREE</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-size: 1.1rem; font-weight: 700; color: var(--color-primary);">
+                        <span>Total:</span>
+                        <span>RM ${total.toFixed(2)}</span>
+                    </div>
+                    <button onclick="checkout()" style="width: 100%; background: var(--color-primary); color: white; border: none; padding: 1rem; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 1rem;">Checkout</button>
+                </div>
+            `;
+        }
+
+        // Remove from cart
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+            updateCartBadge();
+            updateImpactMetrics();
+            showNotification('Item removed from cart');
+        }
+
+        // Update checkout display
+        function updateCheckoutDisplay() {
+            const container = document.getElementById('checkoutItems');
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 2rem; color: var(--color-text-light);"><div style="font-size: 2rem; margin-bottom: 1rem;">🛒</div><p>Your cart is empty. Add items to checkout.</p></div>';
+                document.getElementById('checkoutSubtotal').textContent = 'RM 0.00';
+                document.getElementById('paymentTotal').textContent = 'RM 0.00';
+                document.getElementById('paymentOrderSummary').innerHTML = '';
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            const itemGroups = {};
+            cart.forEach(item => {
+                itemGroups[item.name] = (itemGroups[item.name] || 0) + 1;
+            });
+
+            container.innerHTML = Object.entries(itemGroups).map(([name, qty]) => {
+                const item = cart.find(p => p.name === name);
+                return `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid var(--color-border); border-radius: 12px; margin-bottom: 0.75rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="font-size: 2rem;">${item.emoji}</div>
+                            <div>
+                                <div style="font-weight: 600; color: var(--color-text);">${name}</div>
+                                <div style="color: var(--color-text-light); font-size: 0.85rem;">RM ${item.price.toFixed(2)} each</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; background: var(--color-bg-light); padding: 0.5rem; border-radius: 8px;">
+                            <button onclick="changeQty('${name}', -1)" style="background: none; border: none; cursor: pointer; font-weight: 600; width: 25px;">−</button>
+                            <span style="min-width: 30px; text-align: center; font-weight: 600;">${qty}</span>
+                            <button onclick="changeQty('${name}', 1)" style="background: none; border: none; cursor: pointer; font-weight: 600; width: 25px;">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('checkoutSubtotal').textContent = `RM ${total.toFixed(2)}`;
+            document.getElementById('paymentTotal').textContent = `RM ${total.toFixed(2)}`;
+
+            const summary = Object.entries(itemGroups).map(([name, qty]) => `${name} Qty: ${qty}`).join('<br>');
+            document.getElementById('paymentOrderSummary').innerHTML = summary;
+        }
+
+        // Change quantity in checkout
+        function changeQty(itemName, change) {
+            if (change === -1) {
+                const index = cart.findIndex(p => p.name === itemName);
+                if (index !== -1) cart.splice(index, 1);
+            } else {
+                const item = cart.find(p => p.name === itemName);
+                if (item) cart.push(item);
+            }
+            updateCheckoutDisplay();
+            updateImpactMetrics();
+        }
+
+        // Select payment method
+        function selectPayment(type, value) {
+            showNotification(`✓ ${type === 'card' ? 'Card ending in ' + value : value} selected`);
+        }
+
+        // Complete checkout
+        function completeCheckout() {
+            if (cart.length === 0) {
+                showNotification('❌ Your cart is empty!');
+                return;
+            }
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            showNotification(`✅ Order placed! Total: RM ${total.toFixed(2)}`);
+            setTimeout(() => {
+                cart = [];
+                updateCheckoutDisplay();
+                updateCartDisplay();
+                updateCartBadge();
+                updateImpactMetrics();
+                showSection('home');
+            }, 1500);
+        }
+
+        // Checkout (old function - kept for compatibility)
+        function checkout() {
+            showSection('checkout');
+            updateCheckoutDisplay();
+        }
+
+        // Update cart badge
+        function updateCartBadge() {
+            const badge = document.getElementById('cartBadge');
+            if (cart.length > 0) {
+                badge.style.display = 'flex';
+                badge.textContent = cart.length;
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        // Update impact metrics
+        function updateImpactMetrics() {
+            const itemCount = cart.length;
+            const co2 = (itemCount * 0.8).toFixed(1);
+            const water = (itemCount * 45).toFixed(0);
+            const waste = (itemCount * 0.5).toFixed(1);
+
+            document.getElementById('co2').textContent = co2;
+            document.getElementById('water').textContent = water;
+            document.getElementById('waste').textContent = waste;
+            document.getElementById('items').textContent = itemCount;
+        }
+
+        // Show section
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            const navToActivate = document.querySelector(`.nav-item[data-section="${sectionId}"]`);
+            if (navToActivate) navToActivate.classList.add('active');
+        }
+
+        // Profile menu actions (customer side)
+        function openMyOrders() {
+            showNotification('📦 My Orders (demo) — not implemented yet');
+        }
+
+        function openSavedItems() {
+            showNotification('❤️ Saved Items (demo) — not implemented yet');
+        }
+
+        function openLoyaltyPoints() {
+            showNotification('🎯 Loyalty Points: 2,450 pts');
+        }
+
+        function openSettings() {
+            showNotification('⚙️ Settings (demo) — not implemented yet');
+        }
+
+        function logout() {
+            showNotification('🚪 Logged out (demo)');
+            setTimeout(() => showSection('home'), 600);
+        }
+
+        // Notification
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.textContent = message;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 2000);
+        }
+
+        // Initialize app
+        init();
+    </script>
+</body>
+</html>
